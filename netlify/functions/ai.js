@@ -97,7 +97,7 @@ async function callCloudflareImage(prompt) {
   const data = await res.json();
   if (!res.ok || !data.success) throw new Error(data.errors?.[0]?.message || "CF error");
   const r = data.result;
-  if (r?.image) return { image: `data:image/png;base64,${r.image}` };
-  if (Array.isArray(r) && r[0]?.image) return { image: `data:image/png;base64,${r[0].image}` };
+  if (r?.image) return { image: `data:image/jpeg;base64,${r.image}` };
+if (Array.isArray(r) && r[0]?.image) return { image: `data:image/jpeg;base64,${r[0].image}` };
   throw new Error("Unexpected CF response");
 }
