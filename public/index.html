@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050508">
+<title>42M — AI Style & Smart Budget Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050508; --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.075);
+  --ink:#f8fafc; --mut:#8b8b9e; --line:rgba(255,255,255,.1); --line2:rgba(255,255,255,.16);
+  --violet:#8b5cf6; --cyan:#22d3ee; --pink:#f43f5e; --gold:#fbbf24; --green:#34d399;
+  --grad:linear-gradient(135deg,#7c3aed 0%,#d946ef 52%,#fb7185 100%);
+  --sans:'Plus Jakarta Sans',system-ui,sans-serif;
+  --serif:'Instrument Serif',Georgia,serif;
+  --ease:cubic-bezier(.22,.85,.24,1);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font:14px/1.5 var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation}
+img{max-width:100%;display:block}
+
+.app{position:fixed;inset:0;max-width:540px;margin:0 auto;overflow:hidden;background:var(--bg);isolation:isolate}
+.bg-glow{position:absolute;inset:-10%;z-index:0;pointer-events:none;background:radial-gradient(60% 40% at 90% 0%,rgba(139,92,246,.15),transparent 70%),radial-gradient(60% 40% at 0% 0%,rgba(34,211,238,.1),transparent 70%);filter:blur(40px)}
+
+/* LOGIN SCREEN */
+.login{position:absolute;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:radial-gradient(80% 60% at 50% 10%,rgba(139,92,246,.22),transparent 70%),radial-gradient(60% 40% at 50% 100%,rgba(34,211,238,.15),transparent 70%),#050508;overflow-y:auto}
+.login.hide{display:none}
+.login-inner{width:100%;max-width:400px}
+.login-logo{width:66px;height:66px;border-radius:50%;background:conic-gradient(from 120deg,#7c3aed,#22d3ee,#f43f5e,#7c3aed);margin:0 auto 20px;display:grid;place-items:center;box-shadow:0 8px 30px rgba(139,92,246,.5)}
+.login-logo::after{content:'42';width:calc(100% - 6px);height:calc(100% - 6px);border-radius:50%;background:#09090e;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff}
+.login h1{font-family:var(--serif);font-size:36px;line-height:1.05;text-align:center;margin:0 0 8px;font-weight:400}
+.login h1 em{font-style:italic;background:linear-gradient(90deg,#c084fc,#22d3ee,#fb7185);-webkit-background-clip:text;background-clip:text;color:transparent}
+.login p.sub{text-align:center;margin:0 0 26px;font-size:13px;color:#cbd5e1}
+.auth-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border-radius:14px;background:#fff;color:#0f172a;font-weight:700;font-size:14px;margin-bottom:10px;transition:transform .1s}
+.auth-btn:active{transform:scale(.98)}
+.auth-btn.apple{background:#000;color:#fff;border:1px solid rgba(255,255,255,.2)}
+.auth-btn.email{background:var(--grad);color:#fff;box-shadow:0 8px 22px rgba(168,85,247,.28)}
+.auth-btn.guest{background:rgba(255,255,255,.06);color:#fff;border:1px solid var(--line)}
+.auth-icon{width:22px;height:22px;display:grid;place-items:center;font-size:18px}
+.or-row{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:11.5px;margin:16px 0}
+.or-row::before,.or-row::after{content:'';flex:1;height:1px;background:var(--line)}
+.trust-note{text-align:center;font-size:10.5px;color:var(--mut);margin-top:16px;line-height:1.5}
+
+/* APP SHELL */
+.screen{position:absolute;inset:0;z-index:1;overflow-y:auto;overflow-x:hidden;padding:calc(70px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom));scrollbar-width:none;opacity:0;pointer-events:none;transition:opacity .18s var(--ease)}
+.screen::-webkit-scrollbar{display:none}
+.screen.on{opacity:1;pointer-events:auto}
+
+.header{position:absolute;top:0;left:0;right:0;z-index:20;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(5,5,8,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo-ring{width:36px;height:36px;border-radius:50%;position:relative;background:conic-gradient(from 120deg,#7c3aed,#22d3ee,#f43f5e,#7c3aed);display:grid;place-items:center;flex:none}
+.logo-ring::after{content:'42';position:absolute;inset:3px;border-radius:50%;background:#09090e;display:grid;place-items:center;font-weight:800;font-size:11px;color:#fff}
+.brand h1{margin:0;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;color:var(--mut);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.credit-pill{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);font-size:12px;font-weight:700;flex:none}
+.credit-pill b{color:var(--gold)}
+.lang-btn{padding:6px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:11px;font-weight:700;color:#fff;flex:none}
+
+.kicker{font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#c4b5fd;margin:0 0 6px}
+h1.display{margin:0 0 8px;font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1}
+h1.display em{font-style:italic;background:linear-gradient(90deg,#c084fc,#22d3ee,#fb7185);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#cbd5e1;font-size:12.5px;margin:0 0 14px;line-height:1.5}
+.note{font-size:11.5px;color:var(--mut);line-height:1.5;margin:6px 0}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:16px;font-weight:800}
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:46px;border-radius:999px;background:var(--grad);color:#fff;font-weight:700;font-size:13.5px;box-shadow:0 8px 22px rgba(168,85,247,.26);transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.42;box-shadow:none;cursor:not-allowed}
+.btn.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);box-shadow:none;color:#f4f4f5}
+.btn.gold{background:linear-gradient(135deg,#ffe08a,#f59e0b);color:#1b1204}
+.btn.sm{min-height:38px;font-size:12px;padding:0 12px}
+.row{display:flex;gap:9px}.row>*{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+
+/* HERO */
+.hero-card{position:relative;overflow:hidden;border-radius:22px;padding:20px 18px;margin-bottom:14px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 58%,rgba(139,92,246,.12));border:1px solid var(--line)}
+.hero-card h2{margin:0 0 8px;font-family:var(--serif);font-size:29px;font-weight:400;line-height:1.08}
+.hero-card h2 em{font-style:italic;background:linear-gradient(90deg,#c084fc,#22d3ee,#fb7185);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-card p{margin:0 0 14px;color:#cbd5e1;font-size:12.5px;max-width:320px}
+
+/* TOOLS */
+.sec-row{display:flex;align-items:baseline;justify-content:space-between;margin:18px 2px 8px}
+.sec-row h3{margin:0;font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#e2e8f0}
+.carousel{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.carousel::-webkit-scrollbar{display:none}
+.tool-card{flex:none;width:138px;padding:13px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:left}
+.tool-ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(139,92,246,.22);border:1px solid rgba(255,255,255,.14);margin-bottom:10px;font-size:16px}
+.tool-card b{display:block;font-size:12.5px;margin-bottom:2px}
+.tool-card small{color:var(--mut);font-size:10.5px;line-height:1.35;display:block}
+
+/* BUDGET & PRODUCT CARDS — TRENDING STYLE */
+.budget-chips{display:flex;gap:7px;margin:8px 0;flex-wrap:wrap}
+.b-ch{flex:1;min-width:66px;text-align:center;padding:9px 6px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:12.5px}
+.b-ch.on{background:var(--grad);border-color:transparent;color:#fff}
+.budget-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.budget-meta input,.budget-meta select{width:100%;min-height:42px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:#0c0c12;color:#fff;font-size:13px}
+.look-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}
+.look-tab{padding:9px 4px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:11.5px;font-weight:700;color:var(--mut)}
+.look-tab.on{background:var(--grad);color:#fff;border-color:transparent}
+.budget-summary{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:12px;background:rgba(139,92,246,.14);border:1px solid rgba(168,85,247,.28);font-size:12px;margin:8px 0}
+
+.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.p-card{position:relative;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.p-img-wrap{position:relative;aspect-ratio:1/1;background:#15151b;overflow:hidden}
+.p-img-wrap img{width:100%;height:100%;object-fit:cover}
+.p-badge{position:absolute;top:6px;left:6px;padding:2px 6px;border-radius:5px;background:#059669;color:#fff;font-size:8.5px;font-weight:800;letter-spacing:.3px}
+.p-badge.brand{background:var(--grad)}
+.p-info{padding:9px 10px 10px;display:flex;flex-direction:column;gap:2px;flex:1}
+.p-brand{font-size:9.5px;font-weight:700;color:#c4b5fd;text-transform:uppercase;letter-spacing:.3px}
+.p-name{font-size:12px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:30px}
+.p-price-row{display:flex;align-items:baseline;gap:5px;margin-top:2px}
+.p-price{font-size:14.5px;font-weight:800;color:var(--gold)}
+.p-old{font-size:10.5px;color:var(--mut);text-decoration:line-through}
+.p-sizes{display:flex;gap:3px;flex-wrap:wrap;margin-top:3px}
+.p-size{padding:1px 5px;border-radius:4px;border:1px solid var(--line);font-size:9px;color:var(--mut)}
+.p-buy{display:flex;gap:5px;margin-top:8px}
+.p-buy a{flex:1;text-align:center;padding:7px 4px;border-radius:8px;background:var(--grad);color:#fff;font-size:11px;font-weight:700;text-decoration:none}
+.sandbox-banner{padding:10px 12px;border-radius:12px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);color:#fcd34d;font-size:11px;line-height:1.45;margin-bottom:10px}
+.sandbox-banner.live{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.35);color:#6ee7b7}
+
+/* FILE / VIEWFINDER */
+.file-wrap{position:relative;overflow:hidden}
+.file-wrap input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:120px;cursor:pointer;z-index:5}
+.viewfinder{position:relative;height:240px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0d0d11;display:grid;place-items:center;margin:8px 0 10px}
+.viewfinder img{width:100%;height:100%;object-fit:cover}
+.vf-empty{text-align:center;color:var(--mut);padding:16px;font-size:12px}
+.consent{display:flex;gap:8px;align-items:flex-start;padding:10px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:11.5px;margin:8px 0}
+.consent input{width:16px;height:16px;accent-color:#a855f7}
+
+/* GROOM */
+.seg-hair{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}
+.seg-hair button{min-height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:12px;font-weight:700;color:var(--mut)}
+.seg-hair button.on{background:var(--grad);color:#fff;border-color:transparent}
+.hair-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:11px}
+.hair-card h3{font-size:16px;margin:4px 0 8px}
+.barber{margin:9px 0 10px;padding:10px 12px;border-radius:14px;background:rgba(244,63,94,.07);border:1px dashed rgba(244,63,94,.38);font-size:11.5px;line-height:1.5}
+.barber b{display:block;color:#fda4af;margin-bottom:4px}
+.barber ol{margin:0;padding-left:16px}
+.num{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--grad);color:#fff;font-size:9px;font-weight:800;margin-right:5px}
+
+/* BA SLIDER */
+.ba-wrap{position:relative;width:100%;aspect-ratio:3/4;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0b0b11;touch-action:none}
+.ba-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba-after{clip-path:inset(0 0 0 50%)}
+.ba-bar{position:absolute;top:0;bottom:0;left:50%;width:2.5px;background:#fff;z-index:4;pointer-events:none}
+.ba-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;z-index:5;pointer-events:none}
+
+/* EMERGENT-STYLE PRICING CARDS */
+.balance-hero{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(140deg,rgba(139,92,246,.16),rgba(244,63,94,.08) 55%,var(--card) 95%);border:1px solid rgba(168,85,247,.3);border-radius:18px;padding:14px;margin-bottom:12px}
+.balance-num{font-size:24px;font-weight:800;color:var(--gold)}
+.seg-toggle{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:14px;background:#121216;border:1px solid var(--line);margin-bottom:12px}
+.seg-toggle button{min-height:38px;border-radius:10px;font-size:12px;font-weight:700;color:var(--mut)}
+.seg-toggle button.on{background:#23232e;color:#fff}
+.offer-banner{display:none;align-items:center;justify-content:center;padding:8px 12px;border-radius:12px;margin-bottom:12px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);color:#6ee7b7;font-size:11.5px;font-weight:700}
+.offer-banner.show{display:flex}
+
+.plan{position:relative;padding:18px 16px;border-radius:20px;margin-bottom:12px;border:1px solid var(--line);background:#121216;color:var(--ink)}
+.plan-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px}
+.plan h3{margin:0;font-size:18px;font-weight:800;letter-spacing:-.3px}
+.plan .plan-sub{font-size:11.5px;color:var(--mut);margin:2px 0 0}
+.plan .price-row{display:flex;align-items:baseline;gap:5px;margin:12px 0 10px;flex-wrap:wrap}
+.plan .price{font-size:30px;font-weight:800;letter-spacing:-.8px}
+.plan .per{font-size:12px;color:var(--mut)}
+.plan .credits-box{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;border-radius:14px;margin:8px 0 12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:12.5px;font-weight:700}
+.plan .credits-box b{font-weight:800}
+.plan .save-pill{padding:3px 9px;border-radius:999px;background:rgba(34,197,94,.16);color:#4ade80;font-size:10px;font-weight:700;margin-left:auto}
+.plan ul{margin:0 0 12px;padding-left:16px;font-size:11.5px;color:#d4d4d8;line-height:1.7}
+.plan .btn{min-height:42px;font-size:13px}
+.plan .view-benefits{display:block;text-align:center;color:var(--mut);font-size:11.5px;margin-top:8px;text-decoration:underline}
+
+/* TRIAL BLUE — exact Emergent style */
+.plan.trial{background:linear-gradient(135deg,#dbeafe 0%,#e0f2fe 52%,#ede9fe 100%);border-color:rgba(255,255,255,.7);color:#0f172a}
+.plan.trial .plan-sub,.plan.trial .per{color:#475569}
+.plan.trial .credits-box{background:rgba(255,255,255,.78);border-color:rgba(15,23,42,.08);color:#0f172a}
+.plan.trial .credits-box b{color:#1d4ed8}
+.plan.trial .btn{background:#0f172a;color:#fff;box-shadow:none}
+.plan.trial .price{color:#0f172a}
+.plan.trial .view-benefits{color:#475569}
+
+/* PRO PRISM — exact Emergent style */
+.plan.pro{background:linear-gradient(135deg,#ffe4c7 0%,#ffc9d8 46%,#d8ccff 100%);border-color:rgba(255,255,255,.75);color:#181024;box-shadow:0 14px 36px rgba(255,170,120,.24)}
+.plan.pro .plan-sub,.plan.pro .per{color:#4c3b66}
+.plan.pro .credits-box{background:rgba(255,255,255,.78);border-color:rgba(0,0,0,.06);color:#181024}
+.plan.pro .credits-box b{color:#7c2d12}
+.plan.pro ul{color:#2f2046}
+.plan.pro .btn{background:#140e22;color:#fff;box-shadow:none}
+.plan.pro .price{color:#181024}
+.plan.pro .view-benefits{color:#4c3b66}
+.pop-badge{position:absolute;top:-9px;right:16px;padding:3px 10px;border-radius:999px;background:#140e22;color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.4px}
+
+.plan.elite{border-color:rgba(251,191,36,.4)}
+.plan.elite .price{color:var(--gold)}
+.topup-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+.topup{padding:11px 6px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-align:center;font-size:11.5px}
+.topup b{display:block;font-size:14px}
+.topup span{display:block;margin-top:3px;color:var(--gold);font-weight:700}
+
+/* CHAT */
+.chat-wrap{display:flex;flex-direction:column;height:calc(100dvh - 200px);min-height:380px}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px}
+.bub{max-width:86%;padding:10px 13px;border-radius:16px;font-size:13px;line-height:1.48}
+.bub.bot{background:var(--card);border:1px solid var(--line);align-self:flex-start}
+.bub.me{background:var(--grad);align-self:flex-end}
+.chat-form{display:flex;gap:7px;padding:10px 12px;border-top:1px solid var(--line);align-items:center}
+.chat-form input{flex:1;min-height:42px;border-radius:999px;border:1px solid var(--line);background:#111114;padding:0 14px;outline:0}
+.chat-form button[type=submit],.mic-btn{width:42px;height:42px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none}
+.mic-btn{background:var(--card);border:1px solid var(--line)}
+.mic-btn.rec{background:#ef4444}
+
+/* DOCK */
+.dock{position:absolute;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));height:64px;border-radius:22px;z-index:30;background:rgba(12,12,18,.9);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(20px);display:flex;align-items:center;padding:6px}
+.dock-pill{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:16px;background:var(--grad);transition:transform .35s var(--ease)}
+.tab{position:relative;z-index:2;flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#7c7c90;font-size:9.5px;font-weight:700}
+.tab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.85}
+.tab.on{color:#fff}
+
+/* DRAWER */
+.drawer-scrim{position:absolute;inset:0;z-index:65;background:rgba(0,0,0,.72);opacity:0;pointer-events:none;transition:opacity .25s}
+.drawer-scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:absolute;top:0;bottom:0;left:0;width:86%;max-width:360px;z-index:70;background:radial-gradient(90% 240px at 0 0,rgba(124,58,237,.34),transparent 70%),#0b0913;border-right:1px solid rgba(255,180,120,.35);transform:translateX(-104%);transition:transform .3s var(--ease);display:flex;flex-direction:column;overflow:hidden}
+.drawer.on{transform:none}
+.drawer-head{padding:calc(16px + env(safe-area-inset-top)) 16px 14px;border-bottom:1px solid rgba(255,255,255,.09);display:flex;align-items:center;justify-content:space-between}
+.drawer-body{flex:1;overflow-y:auto;padding:14px 15px calc(20px + env(safe-area-inset-bottom))}
+.d-sec-title{font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#c4b5fd;margin:14px 0 8px}
+.ref-hero-card{padding:14px;border-radius:18px;margin-bottom:12px;background:linear-gradient(135deg,#ffe4c7 0%,#ffc9d8 48%,#d8ccff 100%);color:#1a1026}
+.ref-tiers{display:flex;gap:6px;margin:8px 0}
+.ref-tier{flex:1;padding:6px;border-radius:11px;background:rgba(255,255,255,.76);text-align:center;font-size:10px;font-weight:700}
+.ref-tier span{display:block;font-size:11.5px;color:#7c2d12;font-weight:800}
+.ref-cta{width:100%;min-height:38px;border-radius:999px;background:#140e22;color:#fff;font-weight:800;font-size:12px}
+.d-link{display:flex;align-items:center;justify-content:space-between;width:100%;padding:11px 13px;border-radius:13px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);margin-bottom:8px;font-size:12.5px;font-weight:600;color:#f4f4f5}
+.d-link small{color:#c4b5fd}
+
+/* MODALS */
+.mask{position:absolute;inset:0;z-index:85;display:none;place-items:center;padding:20px;background:rgba(3,3,7,.86);backdrop-filter:blur(14px);overflow-y:auto}
+.mask.on{display:grid}
+.login-card{width:100%;max-width:380px;padding:22px;border-radius:24px;border:1px solid rgba(168,85,247,.45);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(14,12,22,.96))}
+input[type=email],input[type=password],input[type=text],input[type=number],select,textarea{width:100%;min-height:44px;padding:0 14px;border-radius:13px;border:1px solid var(--line);background:rgba(10,10,16,.88);color:var(--ink);outline:0;font-size:14px;margin-bottom:9px}
+textarea{padding:11px 14px;min-height:80px}
+.switch-row{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;border-radius:13px;background:var(--card);border:1px solid var(--line);margin-bottom:8px}
+.switch-row b{display:block;font-size:12.5px}.switch-row small{display:block;color:var(--mut);font-size:11px}
+.switch-row input[type=checkbox]{width:40px;height:22px;appearance:none;border-radius:99px;background:#2a2a36;position:relative;flex:none}
+.switch-row input[type=checkbox]::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.switch-row input[type=checkbox]:checked{background:var(--violet)}
+.switch-row input[type=checkbox]:checked::after{transform:translateX(18px)}
+.toast{position:absolute;left:50%;bottom:96px;z-index:95;padding:9px 15px;border-radius:999px;background:rgba(20,16,32,.94);border:1px solid #a855f7;font-size:12px;font-weight:600;color:#fff;opacity:0;pointer-events:none;transform:translate(-50%,16px);transition:.24s;text-align:center;max-width:88%}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;display:inline-block;vertical-align:-2px;margin-right:6px;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN (shown first) -->
+<div class="login" id="loginScreen">
+  <div class="login-inner">
+    <div class="login-logo"></div>
+    <h1>Welcome to<br><em>42M Atelier</em></h1>
+    <p class="sub" data-en="AI Hairstyle · Outfit · Smart Budget Shopping" data-hi="AI Hairstyle · Outfit · Smart Budget Shopping">AI Hairstyle · Outfit · Smart Budget Shopping</p>
+
+    <button class="auth-btn" onclick="loginAs('google')">
+      <span class="auth-icon">
+        <svg viewBox="0 0 48 48" width="20" height="20"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.7 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.4c-.5 2.9-2.1 5.4-4.5 7l7.4 5.7c4.3-4 6.8-9.9 6.8-16.7z"/><path fill="#FBBC05" d="M10.5 28.5c-.5-1.5-.8-3.1-.8-4.7s.3-3.2.8-4.7l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.6 11.1l7.9-6.6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.7 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.2C6.5 42.6 14.6 48 24 48z"/></svg>
+      </span>
+      Continue with Google
+    </button>
+
+    <button class="auth-btn apple" onclick="loginAs('apple')">
+      <span class="auth-icon"></span>
+      Continue with Apple
+    </button>
+
+    <button class="auth-btn email" onclick="showEmailLogin()">
+      <span class="auth-icon">✉️</span>
+      Continue with Email
+    </button>
+
+    <div class="or-row">OR</div>
+
+    <button class="auth-btn guest" onclick="loginAs('guest')">
+      <span class="auth-icon">⚡</span>
+      Try as Guest · 8 free credits
+    </button>
+
+    <p class="trust-note">By continuing you agree to our Terms & Privacy Policy<br>Demo mode — real OAuth backend connect karne ke baad active hoga</p>
+  </div>
+</div>
+
+<!-- EMAIL LOGIN MODAL -->
+<div class="mask" id="emailLoginMask">
+  <div class="login-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <b>Sign in with Email</b>
+      <button class="lang-btn" onclick="document.getElementById('emailLoginMask').classList.remove('on')">✕</button>
+    </div>
+    <input id="loginEmail" type="email" placeholder="Email address">
+    <input id="loginPass" type="password" placeholder="Password (min 4 chars)">
+    <button class="btn" onclick="emailLogin()">Sign in / Sign up</button>
+    <p class="note" style="text-align:center;margin-top:10px">New users get 8 free credits automatically</p>
+  </div>
+</div>
+
+<div class="app" id="app">
+  <div class="bg-glow"></div>
+
+  <header class="header">
+    <div class="brand">
+      <button class="lang-btn" onclick="openDrawer()" style="width:36px;height:36px;padding:0;border-radius:50%">☰</button>
+      <div class="logo-ring"></div>
+      <div>
+        <h1 id="hdrTitle">42M Atelier</h1>
+        <small id="hdrSub">AI Style & Budget Shop</small>
+      </div>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center">
+      <button class="lang-btn" onclick="toggleLang()" id="langBtn">हिं</button>
+      <button class="credit-pill" onclick="go('plans')">⚡ <b class="credNum">8</b></button>
+    </div>
+  </header>
+
+  <!-- DRAWER -->
+  <div class="drawer-scrim" id="drawerScrim" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <div class="brand"><div class="logo-ring"></div><div><b style="display:block;font-size:14.5px">Atelier</b><small id="drawerPlanLbl" style="color:var(--mut);font-size:11px">Free Starter</small></div></div>
+      <button class="lang-btn" onclick="closeDrawer()" style="width:32px;height:32px;padding:0;border-radius:50%">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="ref-hero-card">
+        <b>🎁 Refer & Earn</b>
+        <p style="margin:4px 0 0;font-size:11px;color:#3f2d59">Dost ₹249+ plan le → +15 se +60 credits</p>
+        <div class="ref-tiers">
+          <div class="ref-tier">₹249<span>+15</span></div>
+          <div class="ref-tier">₹299+<span>+25</span></div>
+          <div class="ref-tier">₹599<span>+60</span></div>
+        </div>
+        <button class="ref-cta" onclick="openReferModal()">Invite Friends →</button>
+      </div>
+      <div class="d-sec-title">Account</div>
+      <button class="d-link" onclick="closeDrawer();go('plans')"><span>Credits & Plans</span><small><span class="credNum">8</span> left</small></button>
+      <button class="d-link" onclick="closeDrawer();openSettings()"><span>Settings</span><small>Open</small></button>
+      <button class="d-link" onclick="closeDrawer();openStyleProfile()"><span>Style Profile</span><small>Face · Palette</small></button>
+      <button class="d-link" onclick="logout()"><span>Logout</span><small>Sign out</small></button>
+    </div>
+  </aside>
+
+  <!-- ============ SCREEN 1: SCAN ============ -->
+  <section class="screen on" id="scr-scan">
+    <div class="hero-card">
+      <p class="kicker">AI FACE INTELLIGENCE</p>
+      <h2 data-en="Find your <em>signature look</em> in 3 seconds." data-hi="Apna <em>signature look</em> 3 second me dhoondo.">Find your <em>signature look</em> in 3 seconds.</h2>
+      <p data-en="Ek selfie daalo — AI face shape detect karega, perfect haircut + barber blueprint aur smart budget shopping degi." data-hi="Ek selfie daalo — AI face shape detect karega, perfect haircut + barber blueprint aur smart budget shopping degi.">Ek selfie daalo — AI face shape detect karega, perfect haircut + barber blueprint aur smart budget shopping degi.</p>
+      <button class="btn" onclick="openScanMask()">📸 <span data-en="Start Face Scan · 1 Credit" data-hi="Face Scan Shuru Karo · 1 Credit">Start Face Scan · 1 Credit</span></button>
+    </div>
+
+    <div class="sec-row"><h3 data-en="Studio Tools" data-hi="Studio Tools">Studio Tools</h3></div>
+    <div class="carousel">
+      <button class="tool-card" onclick="go('hair');setHairTab('hair')"><div class="tool-ic">✂️</div><b data-en="Hair Studio" data-hi="Hair Studio">Hair Studio</b><small data-en="Face-matched cuts" data-hi="Face-matched cuts">Face-matched cuts</small></button>
+      <button class="tool-card" onclick="go('looks');scrollToBudget()"><div class="tool-ic">🛍️</div><b data-en="Smart Budget" data-hi="Smart Budget">Smart Budget</b><small data-en="Real products · cheapest link" data-hi="Real products · cheapest link">Real products · cheapest link</small></button>
+      <button class="tool-card" onclick="go('hair');setHairTab('beard')"><div class="tool-ic">🧔</div><b data-en="Beard Studio" data-hi="Beard Studio">Beard Studio</b><small data-en="Stubble, boxed, goatee" data-hi="Stubble, boxed, goatee">Stubble, boxed, goatee</small></button>
+      <button class="tool-card" onclick="go('hair');setHairTab('care')"><div class="tool-ic">🧴</div><b data-en="Hair Care" data-hi="Hair Care">Hair Care</b><small data-en="Shampoo · oiling tips" data-hi="Shampoo · oiling tips">Shampoo · oiling tips</small></button>
+    </div>
+
+    <div class="sec-row"><h3 data-en="Your Style DNA" data-hi="Aapka Style DNA">Your Style DNA</h3></div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div><small style="color:var(--mut);font-size:10.5px">FACE SHAPE</small><b id="dnaFace" style="display:block;font-size:18px;margin-top:2px">Not scanned</b></div>
+        <button class="btn ghost sm" onclick="openStyleProfile()" style="width:auto">Profile →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 2: GROOM ============ -->
+  <section class="screen" id="scr-hair"><div id="hairBody"></div></section>
+
+  <!-- ============ SCREEN 3: OUTFITS ============ -->
+  <section class="screen" id="scr-looks"><div id="looksBody"></div></section>
+
+  <!-- ============ SCREEN 4: STYLIST ============ -->
+  <section class="screen" id="scr-stylist">
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="chat-wrap">
+        <div class="msgs" id="msgs"></div>
+        <form class="chat-form" id="chatForm">
+          <button type="button" class="mic-btn" id="micBtn" onclick="startVoice()">🎤</button>
+          <input id="chatInput" placeholder="Hairstyle ya outfit pucho...">
+          <button type="submit">↑</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 5: PLANS (EMERGENT STYLE) ============ -->
+  <section class="screen" id="scr-plans">
+    <p class="kicker">CREDITS & PLANS</p>
+    <h1 class="display">Choose your <em>plan</em></h1>
+    <p class="sub" style="margin-bottom:14px">Pick a plan that best suits you. Upgrade or downgrade anytime.</p>
+
+    <div class="balance-hero">
+      <div><small style="color:var(--mut);font-size:10.5px">CURRENT PLAN</small><b id="planName" style="display:block;font-size:15px;margin-top:2px">Free Starter</b><small id="userEmail" style="color:var(--mut);font-size:11px">guest@42m</small></div>
+      <div style="text-align:right"><small style="color:var(--mut);font-size:10.5px">BALANCE</small><div class="balance-num">⚡ <span class="credNum">8</span></div></div>
+    </div>
+
+    <div class="seg-toggle">
+      <button class="on" data-billing="monthly" onclick="setBilling('monthly')">Monthly</button>
+      <button data-billing="annual" onclick="setBilling('annual')">Annually · Save 17%</button>
+    </div>
+    <div class="offer-banner" id="offerBanner">🎉 Annual Offer: 2 Months FREE (Save 17%)</div>
+
+    <!-- TRIAL BLUE CARD -->
+    <div class="plan trial">
+      <div class="plan-head"><div><h3>Standard Trial</h3><div class="plan-sub">Perfect to build your first look</div></div></div>
+      <div class="price-row"><span class="price">₹249</span><span class="per">/ 14 days</span></div>
+      <div class="credits-box"><span>⚡ 100 credits</span></div>
+      <button class="btn" onclick="buyPlan('Standard Trial',100)">Start 14-day trial</button>
+      <a class="view-benefits" onclick="showBenefits('Standard Trial')">View benefits</a>
+    </div>
+
+    <!-- FREE STARTER -->
+    <div class="plan">
+      <div class="plan-head"><div><h3>Free Starter</h3><div class="plan-sub">8 credits · signup bonus</div></div><span class="price" style="font-size:22px">₹0</span></div>
+      <ul><li>Face scan + hairstyle guide</li><li>Barber instructions FREE</li><li>Stylist chat FREE</li><li style="color:#f9a8d4">Save/Download & HD: Premium only</li></ul>
+      <button class="btn ghost" disabled>Active</button>
+    </div>
+
+    <!-- PLUS PASS -->
+    <div class="plan">
+      <div class="plan-head"><div><h3>Plus Pass</h3><div class="plan-sub">50 credits · ~12 AI images</div></div></div>
+      <div class="price-row"><span class="price" id="plusPrice">₹99</span><span class="per">/ mo</span><span class="save-pill" id="plusSave">Save ₹198/yr</span></div>
+      <div class="credits-box"><span>⚡ <b id="plusCred">50 credits / mo</b></span></div>
+      <ul><li>50 credits every month</li><li>HD downloads</li><li>No screenshot restriction</li></ul>
+      <button class="btn ghost" onclick="buyPlan('Plus Pass',50)">Upgrade · +50 ⚡</button>
+      <a class="view-benefits" onclick="showBenefits('Plus Pass')">View benefits</a>
+    </div>
+
+    <!-- PRO PRISM CARD -->
+    <div class="plan pro">
+      <span class="pop-badge">👑 MOST POPULAR</span>
+      <div class="plan-head"><div><h3>Pro Atelier ⚡</h3><div class="plan-sub">For building & running your style brand</div></div></div>
+      <div class="price-row"><span class="price" id="proPrice">₹299</span><span class="per">/ mo</span><span class="save-pill" id="proSave">Save ₹598/yr</span></div>
+      <div class="credits-box"><span>⚡ <b id="proCred">200 credits / mo</b></span></div>
+      <ul><li>All hairstyles + smart budget shop</li><li>Unlimited save / download / barber card</li><li>2 variations + priority queue</li></ul>
+      <button class="btn" onclick="buyPlan('Pro Atelier',200)">Upgrade · +200 ⚡</button>
+      <a class="view-benefits" onclick="showBenefits('Pro Atelier')">View benefits</a>
+    </div>
+
+    <!-- ELITE -->
+    <div class="plan elite">
+      <div class="plan-head"><div><h3>Elite Studio</h3><div class="plan-sub">500 credits · ~125 AI images</div></div></div>
+      <div class="price-row"><span class="price" id="elitePrice">₹599</span><span class="per">/ mo</span><span class="save-pill" id="eliteSave">Save ₹1,198/yr</span></div>
+      <div class="credits-box"><span>⚡ <b id="eliteCred">500 credits / mo</b></span></div>
+      <ul><li>4K / HD export + Barber PDF</li><li>Early access to new engines</li><li>Commercial usage ready</li></ul>
+      <button class="btn ghost" onclick="buyPlan('Elite Studio',500)">Upgrade · +500 ⚡</button>
+      <a class="view-benefits" onclick="showBenefits('Elite Studio')">View benefits</a>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <small class="kicker">Top-up Packs (one-time)</small>
+      <div class="topup-grid">
+        <button class="topup" onclick="topUp(20)"><b>₹49</b><small>+20 ⚡</span></button>
+        <button class="topup" onclick="topUp(50)"><b>₹99</b><small>+50 ⚡</span></button>
+        <button class="topup" onclick="topUp(120)"><b>₹199</b><small>+120 ⚡</span></button>
+      </div>
+    </div>
+    <button class="btn ghost" onclick="logout()">Logout</button>
+  </section>
+
+  <!-- DOCK -->
+  <nav class="dock">
+    <span class="dock-pill" id="dockPill"></span>
+    <button class="tab on" data-tab="scan" onclick="go('scan')"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V20h-5v-5H9v5H4z"/></svg>Scan</button>
+    <button class="tab" data-tab="hair" onclick="go('hair')"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5 20 17M8 16.5 20 7"/></svg>Groom</button>
+    <button class="tab" data-tab="looks" onclick="go('looks')"><svg viewBox="0 0 24 24"><path d="M12 7a2.5 2.5 0 1 0-2.5-2.5M12 7v2l8 5.5a1.2 1.2 0 0 1-.7 2.2H4.7A1.2 1.2 0 0 1 4 14.5L12 9"/></svg>Outfits</button>
+    <button class="tab" data-tab="stylist" onclick="go('stylist')"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 1 1 16 0z"/></svg>Stylist</button>
+    <button class="tab" data-tab="plans" onclick="go('plans')"><svg viewBox="0 0 24 24"><path d="m13 2-8 12h6l-1 8 8-12h-6z"/></svg>Plans</button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<!-- MODALS -->
+<div class="mask" id="scanMask">
+  <div class="login-card" style="max-width:400px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>Face Scan · 1 Credit</b><button class="lang-btn" onclick="closeScanMask()" style="width:32px;height:32px;padding:0;border-radius:50%">✕</button></div>
+    <div class="viewfinder" id="vf">
+      <div class="vf-empty" id="vfEmpty"><div style="font-size:30px">📸</div><b>Photo select karo</b><div>Camera, Gallery ya Sample</div></div>
+    </div>
+    <div class="grid2">
+      <div class="btn ghost file-wrap">Camera<input type="file" id="camIn" accept="image/*" capture="user"></div>
+      <div class="btn ghost file-wrap">Gallery<input type="file" id="galIn" accept="image/*"></div>
+    </div>
+    <button class="btn ghost" style="margin-top:7px" id="sampleBtn">Sample Photo</button>
+    <label style="display:block;font-size:11px;color:var(--mut);margin:10px 0 4px">Kis cheez ke liye AI guidance?</label>
+    <div style="display:flex;gap:7px;margin-bottom:8px">
+      <button class="b-ch on" data-intent="hair" onclick="pickIntent('hair')">✂️ Hair</button>
+      <button class="b-ch" data-intent="beard" onclick="pickIntent('beard')">🧔 Beard</button>
+      <button class="b-ch" data-intent="both" onclick="pickIntent('both')">✨ Both</button>
+    </div>
+    <label class="consent"><input type="checkbox" id="consent"><span>AI analysis ke liye photo bhejne ki permission deta hoon.</span></label>
+    <button class="btn" id="analyzeBtn" disabled>AI Se Best Recommendation (1 Credit)</button>
+  </div>
+</div>
+
+<div class="mask" id="referModal">
+  <div class="login-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>🤝 Refer & Earn</b><button class="lang-btn" onclick="document.getElementById('referModal').classList.remove('on')" style="width:32px;height:32px;padding:0;border-radius:50%">✕</button></div>
+    <div class="ref-hero-card">
+      <b>Your Referral Code</b>
+      <div style="font-size:18px;font-weight:800;margin:4px 0 8px" id="myRefCode">42M-GUEST25</div>
+      <div class="ref-tiers"><div class="ref-tier">₹249<span>+15</span></div><div class="ref-tier">₹299+<span>+25</span></div><div class="ref-tier">₹599<span>+60</span></div></div>
+    </div>
+    <button class="btn" onclick="shareReferral()">📤 Share Link</button>
+  </div>
+</div>
+
+<div class="mask" id="settingsMask">
+  <div class="login-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>Settings</b><button class="lang-btn" onclick="document.getElementById('settingsMask').classList.remove('on')" style="width:32px;height:32px;padding:0;border-radius:50%">✕</button></div>
+    <div class="switch-row"><div><b>Haptic Vibration</b><small>Tap feedback</small></div><input type="checkbox" id="setHaptic" checked onchange="saveSettings()"></div>
+    <div class="switch-row"><div><b>Language</b><small>English / हिंदी</small></div><button class="lang-btn" onclick="toggleLang()" id="langBtn2">Switch</button></div>
+    <button class="btn ghost" onclick="document.getElementById('settingsMask').classList.remove('on')">Done</button>
+  </div>
+</div>
+
+<div class="mask" id="upgradeMask">
+  <div class="login-card" style="text-align:center">
+    <h2 id="lockTitle">Premium Feature</h2>
+    <p class="sub" id="lockMsg" style="margin:8px 0 14px">Free plan me locked hai. Premium lo.</p>
+    <button class="btn" onclick="document.getElementById('upgradeMask').classList.remove('on');go('plans')">View Plans</button>
+    <button class="btn ghost" style="margin-top:8px" onclick="document.getElementById('upgradeMask').classList.remove('on')">Cancel</button>
+  </div>
+</div>
+
+<div class="mask" id="profileModal">
+  <div class="login-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>Style Profile</b><button class="lang-btn" onclick="document.getElementById('profileModal').classList.remove('on')" style="width:32px;height:32px;padding:0;border-radius:50%">✕</button></div>
+    <div id="profileBody"></div>
+  </div>
+</div>
+
+<div class="mask" id="benefitsModal">
+  <div class="login-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b id="benefitsTitle">Plan Benefits</b><button class="lang-btn" onclick="document.getElementById('benefitsModal').classList.remove('on')" style="width:32px;height:32px;padding:0;border-radius:50%">✕</button></div>
+    <div id="benefitsBody"></div>
+  </div>
+</div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+function buzz(){if(settings.haptic){try{navigator.vibrate&&navigator.vibrate(8)}catch{}}}
+function trackEvent(n,d){try{const e=JSON.parse(localStorage.getItem('m42_events')||'[]');e.unshift({name:n,data:d||{},at:Date.now()});localStorage.setItem('m42_events',JSON.stringify(e.slice(0,60)))}catch{}}
+
+/* LANGUAGE */
+let lang = localStorage.getItem('m42_lang') || 'en';
+function applyLang(){
+  $$('[data-en]').forEach(el=>{const v = lang==='en' ? el.dataset.en : el.dataset.hi; if(v) el.innerHTML = v;});
+  $('#langBtn').textContent = lang==='en' ? 'हिं' : 'EN';
+  if($('#langBtn2'))$('#langBtn2').textContent = lang==='en' ? 'हिंदी' : 'English';
+}
+function toggleLang(){lang = lang==='en' ? 'hi' : 'en'; localStorage.setItem('m42_lang',lang); applyLang(); toast(lang==='en'?'Language: English':'भाषा: हिंदी')}
+
+/* SETTINGS */
+let settings=(()=>{try{return JSON.parse(localStorage.getItem('m42_settings')||'{}')}catch{return {}}})();
+settings=Object.assign({haptic:true},settings);
+function saveSettings(){settings={haptic:$('#setHaptic').checked};localStorage.setItem('m42_settings',JSON.stringify(settings));toast('Saved')}
+
+/* USER */
+let user=(()=>{try{return JSON.parse(localStorage.getItem('m42_u')||'null')}catch{return null}})();
+function isFreePlan(){return !user || !['Plus Pass','Pro Atelier','Elite Studio','Standard Trial'].some(p=>String(user.plan||'').includes(p))}
+function saveUser(){localStorage.setItem('m42_u',JSON.stringify(user));updateCredits()}
+function updateCredits(){
+  const c = user?user.credits:0;
+  $$('.credNum').forEach(e=>e.textContent=c);
+  if(user){
+    $('#planName').textContent = user.plan;
+    $('#userEmail').textContent = user.email;
+    $('#drawerPlanLbl').textContent = user.plan;
+    $('#hdrSub').textContent = 'Hi, '+user.name;
+    if($('#myRefCode'))$('#myRefCode').textContent = '42M-'+user.name.replace(/\W/g,'').slice(0,6).toUpperCase()+'25';
+  }
+}
+function loginAs(provider){
+  if(provider==='google'||provider==='apple'){
+    // Demo mode — real OAuth not connected
+    user = {name: provider==='google'?'Google User':'Apple User', email:provider+'@42m.app', credits:8, plan:'Free Starter'};
+    saveUser(); hideLogin();
+    toast(`${provider==='google'?'Google':'Apple'} login demo mode — real OAuth connect karna hoga`);
+  } else {
+    user = {name:'Guest', email:'guest@42m.app', credits:8, plan:'Free Starter'};
+    saveUser(); hideLogin();
+    toast('Welcome! 8 free credits mil gaye ✨');
+  }
+}
+function showEmailLogin(){$('#emailLoginMask').classList.add('on')}
+function emailLogin(){
+  const em=$('#loginEmail').value.trim(), pw=$('#loginPass').value.trim();
+  if(!em.includes('@'))return toast('Valid email daalo');
+  if(pw.length<4)return toast('Password min 4 chars');
+  user={name:em.split('@')[0], email:em, credits:8, plan:'Free Starter'};
+  saveUser(); $('#emailLoginMask').classList.remove('on'); hideLogin();
+  toast('Signed in! 8 free credits');
+}
+function hideLogin(){$('#loginScreen').classList.add('hide'); $('#scr-scan').classList.add('on')}
+function logout(){localStorage.removeItem('m42_u'); user=null; $('#loginScreen').classList.remove('hide'); closeDrawer()}
+
+/* NAV */
+const TABS=['scan','hair','looks','stylist','plans'];
+const HDRS={scan:['42M Atelier','AI Style & Budget Shop'],hair:['Groom Studio','Hair · Beard · Care'],looks:['Outfit Studio','Real Products + AI'],stylist:['AI Stylist','Free chat'],plans:['Credits & Plans','Membership']};
+let curIdx=0;
+function go(tab){
+  buzz(); const ni=TABS.indexOf(tab);
+  if(ni===curIdx){const sc=$('#scr-'+tab);if(sc)sc.scrollTo({top:0,behavior:'smooth'});return}
+  $$('.screen').forEach(s=>s.classList.toggle('on',s.id==='scr-'+tab));
+  $$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  $('#dockPill').style.transform=`translate3d(${ni*100}%,0,0)`;
+  curIdx=ni;
+  if(HDRS[tab]){$('#hdrTitle').textContent=HDRS[tab][0];$('#hdrSub').textContent=(tab==='scan'&&user)?'Hi, '+user.name:HDRS[tab][1]}
+  if(tab==='hair')renderHair();
+  if(tab==='looks')renderLooks();
+  if(tab==='stylist'){const m=$('#msgs');m.scrollTop=m.scrollHeight}
+  trackEvent('nav',{tab});
+}
+function scrollToBudget(){setTimeout(()=>{const el=$('#budgetBox');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},120)}
+
+/* STATE */
+const state={img:null,analysis:null,hairstyles:null,looks:null,customMode:'photo',garment:null,customText:'',occasion:'Party / Wedding',budget:5000,customRes:null,hairTab:'hair',beards:null,care:null,palette:null,intent:'hair',
+  shopBudget:1000, shopOccasion:'College / Casual', shopReqType:'complete', shopSingle:'T-Shirt', budgetRes:null, activeLookIdx:0};
+
+async function shrink(f){
+  let bm;try{bm=await createImageBitmap(f,{imageOrientation:'from-image'})}catch{bm=await createImageBitmap(f)}
+  const k=Math.min(1,1024/Math.max(bm.width,bm.height)),c=document.createElement('canvas');
+  c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);
+  c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',.84);
+}
+async function ai(body){
+  const r=await fetch('/.netlify/functions/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const raw=await r.text();let d;try{d=JSON.parse(raw)}catch{throw new Error('Bad JSON: '+raw.slice(0,80))}
+  if(!r.ok||d.error)throw new Error(d.error||('HTTP '+r.status));return d;
+}
+
+/* SCAN + INTENT */
+function pickIntent(v){state.intent=v;localStorage.setItem('m42_intent',v);$$('#scanMask .b-ch').forEach(b=>b.classList.toggle('on',b.dataset.intent===v));buzz()}
+function restoreIntent(){state.intent=localStorage.getItem('m42_intent')||'hair';$$('#scanMask .b-ch').forEach(b=>b.classList.toggle('on',b.dataset.intent===state.intent))}
+function openScanMask(){if(!user){$('#loginScreen').classList.remove('hide');return}$('#scanMask').classList.add('on');restoreIntent()}
+function closeScanMask(){$('#scanMask').classList.remove('on')}
+async function onPick(e){
+  const f=e.target.files[0];if(!f)return;
+  try{state.img=await shrink(f);$('#vf').innerHTML=`<img src="${state.img}" alt="">`;$('#analyzeBtn').disabled=false;toast('Photo ready')}
+  catch{toast('Photo error')} e.target.value='';
+}
+$('#camIn').addEventListener('change',onPick);$('#galIn').addEventListener('change',onPick);
+$('#sampleBtn').addEventListener('click',async()=>{
+  const u='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85';
+  try{const r=await fetch(u),b=await r.blob();state.img=await shrink(b)}catch{state.img=u}
+  $('#vf').innerHTML=`<img src="${state.img}" alt="">`;$('#analyzeBtn').disabled=false;toast('Sample loaded')
+});
+$('#analyzeBtn').addEventListener('click',async()=>{
+  if(!$('#consent').checked)return toast('Consent tick karo');
+  if(!state.img)return toast('Photo select karo');
+  if(!spend(1,'Face Scan'))return;
+  const b=$('#analyzeBtn');b.disabled=true;b.innerHTML='<span class="spin"></span>Analyzing...';
+  try{
+    const a=await ai({action:'analyze',kind:'face',image:state.img.split(',')[1]});
+    state.analysis=a;
+    if(state.intent==='beard'){
+      const bd=await ai({action:'hair',profile:JSON.stringify(a).slice(0,400),face_shape:a.face_shape||'Oval',intent:'beard'});
+      state.beards=bd.styles||[];
+      state.hairTab='beard';
+    }else{
+      const h=await ai({action:'hair',profile:JSON.stringify(a).slice(0,400),face_shape:a.face_shape||'Oval',intent:state.intent});
+      state.hairstyles=h.styles||[];
+      state.hairTab='hair';
+    }
+    $('#dnaFace').textContent=(a.face_shape||'Oval')+' · Balanced';
+    localStorage.setItem('m42_profile',JSON.stringify({face_shape:a.face_shape||'Oval'}));
+    closeScanMask(); b.disabled=false; b.textContent='AI Se Best Recommendation (1 Credit)';
+    go('hair'); toast('Ready! Recommendations dekho');
+  }catch(e){b.disabled=false;b.textContent='AI Se Best Recommendation (1 Credit)';toast('Error: '+e.message)}
+});
+
+/* SPEND / BUY */
+function spend(n,label){
+  if(!user){$('#loginScreen').classList.remove('hide');return false}
+  if(user.credits<n){showUpgrade('Credits khatam','Upgrade karke aur credits lo.');return false}
+  user.credits-=n;saveUser();toast(`⚡ ${n} credit use hua`);return true;
+}
+function showUpgrade(t,m){$('#lockTitle').textContent=t;$('#lockMsg').textContent=m;$('#upgradeMask').classList.add('on')}
+function buyPlan(name,add){
+  if(!user)return; user.plan=name+(billing==='annual'?' (Annual)':''); user.credits+=add; saveUser();
+  toast(`${name} activated · +${add} credits`); go('scan');
+}
+function topUp(a){if(!user)return; user.credits+=a; saveUser(); toast(`+${a} credits`)}
+function showBenefits(plan){
+  $('#benefitsTitle').textContent=plan+' — Benefits';
+  const maps={
+    'Standard Trial':['100 credits for 14 days','Full scan + hairstyle guide','Save/Download unlocked','Barber card included','1 user only'],
+    'Plus Pass':['50 credits monthly','HD download','No screenshot restriction','Smart budget shop access'],
+    'Pro Atelier':['200 credits monthly','Unlimited save/download/barber card','2 variations per look','Priority queue','Smart budget shop'],
+    'Elite Studio':['500 credits monthly','4K / HD export','Early access engines','Commercial usage ready']
+  };
+  $('#benefitsBody').innerHTML=(maps[plan]||[]).map(b=>`<div class="d-link" style="background:rgba(139,92,246,.1);border-color:rgba(168,85,247,.28)"><span>✓ ${esc(b)}</span></div>`).join('');
+  $('#benefitsModal').classList.add('on');
+}
+
+/* BILLING */
+let billing='monthly';
+const PRICING={monthly:{plus:['₹99','50 credits / mo','Save ₹198/yr'],pro:['₹299','200 credits / mo','Save ₹598/yr'],elite:['₹599','500 credits / mo','Save ₹1,198/yr']},annual:{plus:['₹990','50 credits / mo · yearly','2 Months FREE'],pro:['₹2,990','200 credits / mo · yearly','2 Months FREE'],elite:['₹5,990','500 credits / mo · yearly','2 Months FREE']}};
+function setBilling(m){
+  billing=m;$$('.seg-toggle button').forEach(b=>b.classList.toggle('on',b.dataset.billing===m));
+  $('#offerBanner').classList.toggle('show',m==='annual');
+  const p=PRICING[m];
+  $('#plusPrice').textContent=p.plus[0];$('#plusCred').textContent=p.plus[1];$('#plusSave').textContent=p.plus[2];
+  $('#proPrice').textContent=p.pro[0];$('#proCred').textContent=p.pro[1];$('#proSave').textContent=p.pro[2];
+  $('#elitePrice').textContent=p.elite[0];$('#eliteCred').textContent=p.elite[1];$('#eliteSave').textContent=p.elite[2];
+}
+
+/* DRAWER + REFER */
+function openDrawer(){$('#drawer').classList.add('on');$('#drawerScrim').classList.add('on')}
+function closeDrawer(){$('#drawer').classList.remove('on');$('#drawerScrim').classList.remove('on')}
+function openReferModal(){$('#referModal').classList.add('on');closeDrawer()}
+function shareReferral(){const code=$('#myRefCode')?.textContent||'42M-REF';if(navigator.share)navigator.share({title:'42M',text:'Try 42M! Code: '+code,url:location.href});else{navigator.clipboard?.writeText(code);toast('Code copied')}}
+function openSettings(){$('#settingsMask').classList.add('on');closeDrawer()}
+function openStyleProfile(){
+  const p=(()=>{try{return JSON.parse(localStorage.getItem('m42_profile')||'{}')}catch{return {}}})();
+  $('#profileBody').innerHTML=`<div class="d-link"><span>Face Shape</span><small>${esc(p.face_shape||'Not scanned')}</small></div><div class="d-link"><span>Intent</span><small>${esc(state.intent)}</small></div><button class="btn" style="margin-top:8px" onclick="document.getElementById('profileModal').classList.remove('on');openScanMask()">New Scan</button>`;
+  $('#profileModal').classList.add('on'); closeDrawer();
+}
+
+/* GROOM */
+function renderHair(){
+  const box=$('#hairBody');
+  if(!state.img){box.innerHTML='<div class="card"><h3>Pehle photo scan karo</h3><button class="btn" onclick="openScanMask()">Start Face Scan</button></div>';return}
+  const seg=`<div class="seg-hair"><button class="${state.hairTab==='hair'?'on':''}" onclick="setHairTab('hair')">Hairstyles</button><button class="${state.hairTab==='beard'?'on':''}" onclick="setHairTab('beard')">Beard</button><button class="${state.hairTab==='care'?'on':''}" onclick="setHairTab('care')">Hair Care</button></div>`;
+  let body='';
+  if(state.hairTab==='beard'){
+    const list=state.beards||[];
+    body=list.length?list.map((o,i)=>`<div class="hair-card"><span class="kicker">#${i+1} BEARD</span><h3>${esc(o.name)}</h3><p class="note">${esc(o.why||'')}</p><div class="barber"><b>Barber ko bolo:</b><ol>${(o.barber_steps||[]).map((s,k)=>`<li><span class="num">${k+1}</span>${esc(s)}</li>`).join('')}</ol></div><button class="btn" data-vis="b${i}">Visualise (3 Credits)</button><div id="vis_b${i}"></div></div>`).join(''):'<div class="card"><button class="btn" onclick="loadBeards()">Generate Beard Styles</button></div>';
+  }else if(state.hairTab==='care'){
+    const list=state.care||[
+      {step:'STEP 1',title:'Shampoo',tip:'Sulfate-free shampoo, scalp massage, 2 min.',frequency:'2-3x/week'},
+      {step:'STEP 2',title:'Conditioner',tip:'Mid-length to ends only, 2 min rinse.',frequency:'Every wash'},
+      {step:'STEP 3',title:'Oiling',tip:'Coconut/almond oil 30 min before wash.',frequency:'1-2x/week'},
+      {step:'STEP 4',title:'Dandruff',tip:'Ketoconazole shampoo alternate days.',frequency:'If needed'},
+      {step:'STEP 5',title:'Styling',tip:'Heat protectant + sun protection.',frequency:'Daily'}
+    ];
+    body=list.map(c=>`<div class="hair-card"><span class="kicker">${esc(c.step)}</span><h3>${esc(c.title)}</h3><p class="note">${esc(c.tip)}</p><span class="tag" style="display:inline-block;padding:4px 10px;border-radius:99px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.36);color:var(--gold);font-size:11px;font-weight:700;margin-top:6px">${esc(c.frequency)}</span></div>`).join('');
+  }else{
+    const list=state.hairstyles||[];
+    body=list.map((o,i)=>`<div class="hair-card"><span class="kicker">#${i+1} MATCH</span><h3>${esc(o.name)}</h3><p class="note">${esc(o.why||'')}</p><div class="barber"><b>Barber ko bolo:</b><ol>${(o.barber_steps||[]).map((s,k)=>`<li><span class="num">${k+1}</span>${esc(s)}</li>`).join('')}</ol></div><button class="btn" data-vis="h${i}">Visualise Look (3 Credits)</button><div id="vis_h${i}"></div></div>`).join('');
+  }
+  box.innerHTML=`<p class="kicker">GROOM STUDIO</p><h1 class="display">Perfect <em>groom</em> guide</h1><div class="card" style="display:flex;gap:10px;align-items:center"><img src="${state.img}" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #a855f7"><div><small style="color:var(--gold);font-weight:800;font-size:10.5px">FACE: ${esc(state.analysis?.face_shape||'Oval').toUpperCase()} · INTENT: ${esc(state.intent.toUpperCase())}</small></div></div>${seg}${body}`;
+}
+function setHairTab(t){state.hairTab=t;renderHair()}
+async function loadBeards(){const f=state.analysis?.face_shape||'Oval';try{const d=await ai({action:'hair',profile:'',face_shape:f,intent:'beard'});state.beards=d.styles||[];renderHair()}catch(e){toast(e.message)}}
+
+/* OUTFITS + SMART BUDGET */
+const RANDOM_OUTFITS=['luxury midnight violet velvet tuxedo blazer over black silk shirt','old-money Italian linen suit in cream and beige','royal wine-red embroidered sherwani with ivory kurta','oversized black street-luxe overshirt over off-white tee','premium ivory silk kurta with zari work'];
+
+function renderLooks(){
+  const box=$('#looksBody');
+  const br=state.budgetRes;
+  const activeLook=br&&br.looks[state.activeLookIdx];
+  box.innerHTML=`
+    <!-- SMART BUDGET STYLIST -->
+    <div class="card" id="budgetBox">
+      <p class="kicker">SMART BUDGET STYLIST · REAL PRODUCTS</p>
+      <h1 class="display" style="font-size:24px">Budget set karo,<br><em>3 looks</em> pao</h1>
+      <p class="sub" style="margin:6px 0 10px">AI aapke budget ke andar <b>sabse sasti</b> real products match karega. Total kabhi budget se zyada nahi.</p>
+
+      <label style="font-size:11px;color:var(--mut)">Max Budget</label>
+      <div class="budget-chips">
+        ${[500,1000,2000,5000].map(v=>`<button class="b-ch ${state.shopBudget===v?'on':''}" onclick="setShopBudget(${v})">₹${v}</button>`).join('')}
+      </div>
+      <div class="budget-meta">
+        <input id="customBud" type="number" placeholder="Custom ₹" value="${state.shopBudget}" onchange="setShopBudget(+this.value||1000)">
+        <select onchange="state.shopOccasion=this.value">
+          ${['College / Casual','Office / Formal','Party / Wedding','Traditional / Festive','Date / Dinner'].map(o=>`<option ${state.shopOccasion===o?'selected':''}>${o}</option>`).join('')}
+        </select>
+      </div>
+      <div class="grid2" style="margin:8px 0">
+        <button class="btn sm ${state.shopReqType==='complete'?'':'ghost'}" onclick="setShopType('complete')">Complete Outfit</button>
+        <button class="btn sm ${state.shopReqType==='single'?'':'ghost'}" onclick="setShopType('single')">Single Item</button>
+      </div>
+      ${state.shopReqType==='single'?`<select onchange="state.shopSingle=this.value" style="margin-bottom:8px">${['T-Shirt','Shirt','Jeans','Trousers','Shoes','Kurta'].map(x=>`<option ${state.shopSingle===x?'selected':''}>${x}</option>`).join('')}</select>`:''}
+      <button class="btn" id="genBudgetBtn" onclick="generateBudgetLooks()">🎯 Generate 3 Budget Looks (2 Credits)</button>
+
+      ${br?`
+        <div class="sandbox-banner ${br.api_connected?'live':''}" style="margin-top:12px">
+          ${br.api_connected ? '✅ Live Marketplace API connected — sabse sasti available link show ki gayi hai.' : '⚠️ ' + esc(br.disclosure)}
+        </div>
+
+        <div class="look-tabs">
+          ${br.looks.map((lk,idx)=>`<button class="look-tab ${state.activeLookIdx===idx?'on':''}" onclick="setActiveLook(${idx})">${esc(lk.style)}</button>`).join('')}
+        </div>
+
+        ${activeLook?`
+          <div class="budget-summary">
+            <div><b>${esc(activeLook.title)}</b><br><small style="color:var(--mut);font-size:10.5px">${activeLook.items.length} items</small></div>
+            <div style="text-align:right"><b style="color:var(--gold);font-size:15px">₹${activeLook.total}</b><br><small style="color:${activeLook.total<=br.budget?'#6ee7b7':'#fda4af'};font-size:10.5px">${activeLook.total<=br.budget?'Within budget':'OVER'}</small></div>
+          </div>
+
+          <div class="prod-grid" style="margin:10px 0">
+            ${activeLook.items.map((it,idx)=>`
+              <div class="p-card">
+                <div class="p-img-wrap">
+                  <img src="${it.image}" alt="${esc(it.name)}" onerror="this.src='https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=300&q=70'">
+                  ${idx===0?'<span class="p-badge">🔥 CHEAPEST</span>':''}
+                </div>
+                <div class="p-info">
+                  <div class="p-brand">${esc(it.brand||'')}</div>
+                  <div class="p-name">${esc(it.name)}</div>
+                  <div class="p-price-row">
+                    <span class="p-price">₹${it.price}</span>
+                    ${it.oldPrice?`<span class="p-old">₹${it.oldPrice}</span>`:''}
+                  </div>
+                  ${it.sizes?`<div class="p-sizes">${it.sizes.slice(0,4).map(s=>`<span class="p-size">${esc(s)}</span>`).join('')}</div>`:''}
+                  <div class="p-buy">
+                    <a href="${it.affiliateUrl||it.buyUrl}" target="_blank" rel="sponsored noopener" onclick="trackEvent('affiliate_click',{id:'${it.id}'})">Buy Now →</a>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="budget-summary" style="margin-top:6px">
+            <span style="font-size:11.5px">Subtotal: ₹${activeLook.subtotal} · Ship: ${activeLook.shipping?('₹'+activeLook.shipping):'Unknown'}</span>
+            <b style="color:#6ee7b7">Remain: ₹${activeLook.remaining}</b>
+          </div>
+
+          <button class="btn" style="margin-top:8px" onclick="tryOnBudgetLook(${state.activeLookIdx})">✨ AI Try-On This Look (3 Credits)</button>
+          <div id="budgetTryOn_${state.activeLookIdx}" style="margin-top:10px"></div>
+
+          <p class="note" style="margin-top:10px">Affiliate Disclosure: Buy links sponsored ho sakte hain. Prices source ke hisaab se change ho sakti hain. Shipping unknown ho to alag dikhaya jata hai.</p>
+        `:''}
+      `:''}
+    </div>
+
+    <!-- EXISTING FEATURES -->
+    <div class="card">
+      <small class="kicker">OCCASION PRESETS (⚡1)</small>
+      <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:6px">
+        ${['Diwali','Wedding Guest','Office Interview','College Casual','Date Night','Gym'].map(o=>`<button style="padding:7px 12px;border-radius:99px;background:rgba(139,92,246,.14);border:1px solid rgba(168,85,247,.28);font-size:11.5px;font-weight:600;color:#f4f0ff" onclick="presetLook('${o}')">${o}</button>`).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <small class="kicker">CUSTOM TRY-ON (3 WAYS)</small>
+      <h3>Apne Kapde <em>Pehnao</em></h3>
+      <div class="grid3" style="margin:10px 0">
+        <button class="btn sm ${state.customMode==='photo'?'':'ghost'}" onclick="setMode('photo')">📷 Photo</button>
+        <button class="btn sm ${state.customMode==='text'?'':'ghost'}" onclick="setMode('text')">✍️ Likho</button>
+        <button class="btn sm ${state.customMode==='random'?'':'ghost'}" onclick="setMode('random')">🎲 Random</button>
+      </div>
+      <div id="customArea"></div>
+      <button class="btn" style="margin-top:10px" id="genCustom">${state.customMode==='random'?'🎲 Random Look (4 Credits)':'Is Outfit Me Dekho (4 Credits)'}</button>
+      <div id="customRes"></div>
+    </div>
+
+    <div class="card">
+      <small class="kicker">AI CURATION (⚡1)</small>
+      <h3>Ya AI Se <em>Suggestion Lo</em></h3>
+      <div class="grid2"><select id="occSel" style="margin:0">${['Party / Wedding','Office / Formal','Casual / Outing','Festival / Traditional'].map(x=>`<option ${state.occasion===x?'selected':''}>${x}</option>`).join('')}</select><input id="budIn" type="number" value="${state.budget}" placeholder="Budget ₹" style="margin:0"></div>
+      <button class="btn" style="margin-top:9px" id="genLooks">Generate Outfits (1 Credit)</button>
+      <div id="looksList"></div>
+    </div>
+  `;
+  renderCustomArea();
+  if(state.customRes)drawCustom();
+  if(state.looks)drawLooks();
+  $('#genCustom').onclick=genCustom;
+  $('#genLooks').onclick=()=>generateLooks();
+  $('#occSel').onchange=e=>state.occasion=e.target.value;
+  $('#budIn').oninput=e=>state.budget=+e.target.value||5000;
+}
+
+function setShopBudget(v){state.shopBudget=Math.max(100,v);renderLooks()}
+function setShopType(t){state.shopReqType=t;renderLooks()}
+function setActiveLook(i){state.activeLookIdx=i;renderLooks()}
+
+async function generateBudgetLooks(){
+  if(!spend(2,'Smart Budget Stylist'))return;
+  const btn=$('#genBudgetBtn'); if(btn){btn.disabled=true;btn.innerHTML='<span class="spin"></span>Real products dhoondh rahe hain...';}
+  trackEvent('budget_generate',{budget:state.shopBudget,occasion:state.shopOccasion,type:state.shopReqType});
+  try{
+    const res=await ai({action:'budget_style',budget:state.shopBudget,occasion:state.shopOccasion,requestType:state.shopReqType,singleItem:state.shopSingle,profile:state.analysis?JSON.stringify(state.analysis).slice(0,300):''});
+    state.budgetRes=res; state.activeLookIdx=0;
+    renderLooks(); scrollToBudget();
+    toast(res.api_connected?'Live products mil gaye!':'3 budget looks ready (sandbox catalog)');
+  }catch(e){toast('Error: '+e.message); const b2=$('#genBudgetBtn');if(b2){b2.disabled=false;b2.textContent='🎯 Generate 3 Budget Looks (2 Credits)'}}
+}
+
+async function tryOnBudgetLook(idx){
+  const br=state.budgetRes; if(!br||!br.looks[idx])return;
+  if(!state.img)return toast('Pehle Face Scan se apni photo do');
+  if(!spend(3,'Budget Try-On'))return;
+  const box=$('#budgetTryOn_'+idx);
+  box.innerHTML='<p class="note"><span class="spin"></span>Try-on preview ban raha hai...</p>';
+  const lk=br.looks[idx];
+  const desc=lk.items.map(i=>`${i.brand} ${i.name} (${i.category})`).join(', ');
+  try{
+    const d=await ai({action:'image',prompt:`Preserve exact face and identity. Wear this real outfit: ${desc}. Editorial studio photo.`,personImage:state.img.split(',')[1]});
+    box.innerHTML=`<div class="ba-wrap" data-ba><img class="ba-before" src="${state.img}" alt=""><img class="ba-after" src="${d.image}" alt=""><div class="ba-bar" style="left:50%"></div><div class="ba-handle" style="left:50%">⇄</div></div>`;
+    bindBASliders(box);
+  }catch(e){
+    box.innerHTML=`<p class="note" style="color:#fcd34d">Accurate AI try-on unavailable (${esc(e.message)}). Product cards upar diye gaye hain — unhe alag se dekho.</p>`;
+  }
+}
+
+/* EXISTING OUTFIT FEATURES */
+function setMode(m){state.customMode=m;renderLooks()}
+function renderCustomArea(){
+  const a=$('#customArea');if(!a)return;
+  if(state.customMode==='photo'){
+    a.innerHTML=`<div class="grid2"><div class="btn ghost file-wrap">Camera<input type="file" id="gCam" accept="image/*" capture="environment"></div><div class="btn ghost file-wrap">Gallery<input type="file" id="gGal" accept="image/*"></div></div>`;
+    $('#gCam').onchange=onGarment;$('#gGal').onchange=onGarment;
+  }else if(state.customMode==='text'){
+    a.innerHTML=`<textarea id="cTxt" placeholder="Black blazer with white shirt...">${esc(state.customText)}</textarea>`;
+    $('#cTxt').oninput=e=>state.customText=e.target.value;
+  }else{
+    a.innerHTML='<div style="padding:10px;border-radius:12px;background:rgba(139,92,246,.12);border:1px dashed rgba(168,85,247,.28);font-size:12px">🎲 AI surprise premium outfit choose karega.</div>';
+  }
+}
+async function onGarment(e){const f=e.target.files[0];if(!f)return;try{state.garment=await shrink(f);renderCustomArea();toast('Garment ready')}catch{}}
+async function genCustom(){
+  if(!state.img)return toast('Pehle Face Scan karo');
+  if(!spend(4,'Custom Try-On'))return;
+  const btn=$('#genCustom');btn.disabled=true;btn.innerHTML='<span class="spin"></span>Generating...';
+  let description=state.customMode==='text'?state.customText:(state.customMode==='random'?RANDOM_OUTFITS[Math.floor(Math.random()*RANDOM_OUTFITS.length)]:'Uploaded garment');
+  try{
+    const res=await ai({action:'custom_look',description,personImage:state.img.split(',')[1],garmentImage:state.customMode==='photo'&&state.garment?state.garment.split(',')[1]:null,profile:state.analysis?JSON.stringify(state.analysis).slice(0,300):''});
+    state.customRes=res;drawCustom();
+  }catch(e){$('#customRes').innerHTML=`<p class="note" style="color:#fda4af">Error: ${esc(e.message)}</p>`}
+  btn.disabled=false;btn.textContent='Is Outfit Me Dekho (4 Credits)';
+}
+function drawCustom(){
+  const r=state.customRes,box=$('#customRes');if(!r||!box)return;
+  box.innerHTML=`<div class="card" style="margin-top:10px"><h3>${esc(r.title||'Custom Look')}</h3><p class="note">${esc(r.summary||'')}</p>${r.image?`<div class="ba-wrap" data-ba><img class="ba-before" src="${state.img}" alt=""><img class="ba-after" src="${r.image}" alt=""><div class="ba-bar" style="left:50%"></div><div class="ba-handle" style="left:50%">⇄</div></div>`:'<p class="note">Image unavailable</p>'}</div>`;
+  bindBASliders(box);
+}
+function bindBASliders(root=document){
+  $$('[data-ba]',root).forEach(w=>{if(w.dataset.bound)return;w.dataset.bound='1';let drag=false;
+    const set=x=>{const r=w.getBoundingClientRect(),p=Math.max(2,Math.min(98,((x-r.left)/r.width)*100));w.querySelector('.ba-bar').style.left=p+'%';w.querySelector('.ba-handle').style.left=p+'%';w.querySelector('.ba-after').style.clipPath=`inset(0 0 0 ${p}%)`};
+    w.addEventListener('pointerdown',e=>{drag=true;set(e.clientX);e.preventDefault()});
+    w.addEventListener('pointermove',e=>{if(drag)set(e.clientX)});
+    w.addEventListener('pointerup',()=>drag=false);
+  });
+}
+async function presetLook(occ){
+  if(!state.img)return toast('Scan karo');
+  if(!spend(1,'Preset'))return;
+  try{const d=await ai({action:'looks',profile:state.analysis?JSON.stringify(state.analysis).slice(0,400):'',occasion:occ,budget:state.budget});state.looks=d.looks||[];state.occasion=occ;drawLooks()}catch(e){toast(e.message)}
+}
+async function generateLooks(){if(!spend(1,'Outfits'))return;try{const d=await ai({action:'looks',profile:state.analysis?JSON.stringify(state.analysis).slice(0,400):'',occasion:state.occasion,budget:state.budget});state.looks=d.looks||[];drawLooks()}catch(e){toast(e.message)}}
+function drawLooks(){
+  const L=state.looks||[],box=$('#looksList');if(!box)return;
+  box.innerHTML=L.map((o,i)=>`<div class="hair-card" style="margin-top:10px"><span class="kicker">LOOK ${i+1} · ${esc(o.occasion||'')}</span><h3>${esc(o.title)}</h3><p class="note">${(o.pieces||[]).map(x=>esc(x.colour+' '+x.item)).join(' · ')}</p><button class="btn" data-vis="l${i}">Visualise (3 Credits)</button><div id="vis_l${i}"></div></div>`).join('');
+}
+document.addEventListener('click',async e=>{
+  const btn=e.target.closest('[data-vis]');if(!btn)return;
+  const id=btn.dataset.vis,t=id[0],i=+id.slice(1);
+  const arr=t==='h'?state.hairstyles:t==='b'?state.beards:state.looks,o=arr&&arr[i];if(!o)return;
+  if(!spend(3,'Visualise'))return;
+  const box=$('#vis_'+id);btn.disabled=true;btn.innerHTML='<span class="spin"></span>Generating...';
+  const prompt=t==='h'?`Preserve exact face. Change hairstyle to: ${o.name}.`:t==='b'?`Preserve exact face. Facial hair: ${o.name}.`:`Preserve exact face. Wear: ${(o.pieces||[]).map(x=>x.colour+' '+x.item).join(', ')}.`;
+  try{
+    const d=await ai({action:'image',prompt,personImage:state.img.split(',')[1]});
+    box.innerHTML=`<div class="ba-wrap" data-ba><img class="ba-before" src="${state.img}" alt=""><img class="ba-after" src="${d.image}" alt=""><div class="ba-bar" style="left:50%"></div><div class="ba-handle" style="left:50%">⇄</div></div>`;
+    bindBASliders(box); btn.remove();
+  }catch(err){box.innerHTML=`<p class="note" style="color:#fda4af">Error: ${esc(err.message)}</p>`;btn.disabled=false;btn.textContent='Visualise (3 Credits)'}
+});
+
+/* CHAT */
+let hist=[];
+function addBub(c,h){const d=document.createElement('div');d.className='bub '+c;d.innerHTML=h;const m=$('#msgs');m.appendChild(d);m.scrollTop=m.scrollHeight;return d}
+function resetChat(){hist=[];$('#msgs').innerHTML='';addBub('bot','<p>Hi! Main 42M AI Stylist hoon. Hairstyle, beard, outfit ya budget shopping sab pucho.</p>')}
+async function sendChat(q){
+  q=String(q||'').trim();if(!q)return;$('#chatInput').value='';
+  addBub('me',esc(q));hist.push({role:'user',content:q});
+  const l=addBub('bot','<span class="spin"></span>...');
+  try{const d=await ai({action:'chat',messages:hist.slice(-8),profile:state.analysis?JSON.stringify(state.analysis).slice(0,300):''});l.innerHTML=`<p style="margin:0">${esc(d.reply||'No reply')}</p>`;hist.push({role:'assistant',content:d.reply||''})}
+  catch(e){l.innerHTML=`<p style="margin:0;color:#fda4af">${esc(e.message)}</p>`}
+}
+$('#chatForm').onsubmit=e=>{e.preventDefault();sendChat($('#chatInput').value)};
+
+let recog=null;
+function startVoice(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return toast('Voice not supported');
+  const mic=$('#micBtn');
+  if(recog){recog.stop();recog=null;mic.classList.remove('rec');return}
+  recog=new SR();recog.lang=lang==='en'?'en-IN':'hi-IN';mic.classList.add('rec');
+  recog.onresult=e=>{$('#chatInput').value=e.results[0][0].transcript};
+  recog.onend=()=>{recog=null;mic.classList.remove('rec')};
+  recog.start();toast('Bol kar pucho...');
+}
+
+/* BOOT */
+applyLang();
+resetChat(); updateCredits(); restoreIntent(); setBilling('monthly');
+if(user) hideLogin();
+window.addEventListener('error',e=>trackEvent('js_error',{m:e.message}));
+</script>
+</body>
+</html>
